@@ -28,9 +28,6 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
       - name: Extract project
         run: unzip -q AimAssistantAndroid_project.zip
 
