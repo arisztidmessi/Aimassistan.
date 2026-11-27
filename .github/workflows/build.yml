@@ -1,4 +1,3 @@
-```yaml
 name: Build Android APK
 
 on:
@@ -14,7 +13,6 @@ permissions:
 jobs:
   build:
     runs-on: ubuntu-latest
-
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -41,13 +39,6 @@ jobs:
               sourceCompatibility = '17'
               targetCompatibility = '17'
             }
-
-            tasks.configureEach { task ->
-              if (task.name.toLowerCase().contains('kotlin') &&
-                  task.hasProperty('kotlinOptions')) {
-                task.kotlinOptions.jvmTarget = '17'
-              }
-            }
           }
           EOF
 
@@ -58,6 +49,4 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: AimAssistant-APK
-          path: AimAssistantAndroid/app/build/outputs/apk/debug/*.apk
-```
+         
