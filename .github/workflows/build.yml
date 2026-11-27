@@ -31,22 +31,12 @@ jobs:
       - name: Extract project
         run: unzip -q AimAssistantAndroid_project.zip
 
-      - name: Align Java and Kotlin
-        run: |
-          cat > /tmp/jvm17.init.gradle <<'EOF'
-          allprojects {
-            tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
-              sourceCompatibility = '17'
-              targetCompatibility = '17'
-            }
-          }
-          EOF
-
       - name: Build APK
         working-directory: AimAssistantAndroid
-        run: gradle assembleDebug --init-script /tmp/jvm17.init.gradle
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-         
+          name: AimAssistant-APK
+          path: AimAssistantAndroid/app/build/outputs/apk/debug/*.apk
